@@ -204,9 +204,15 @@ export async function log_invite_created(
   user: User,
   channel: Channel,
 ) {
-  get_channel_log(client).send(
-    `Member <@${user.id}> created an invite for <#${channel.id}>`,
-  );
+  if (user) {
+    get_channel_log(client).send(
+      `Member <@${user.id}> created an invite for <#${channel.id}>`,
+    );
+  } else {
+    get_channel_log(client).send(
+      `Unknown member created an invite for <#${channel.id}>`,
+    );
+  }
 }
 
 export async function log_invite_from_non_hunter(
