@@ -129,7 +129,12 @@ async function log_message_from_jailed(client, message, jailed_user) {
     });
 }
 async function log_invite_created(client, user, channel) {
-    get_channel_log(client).send(`Member <@${user.id}> created an invite for <#${channel.id}>`);
+    if (user) {
+        get_channel_log(client).send(`Member <@${user.id}> created an invite for <#${channel.id}>`);
+    }
+    else {
+        get_channel_log(client).send(`Unknown member created an invite for <#${channel.id}>`);
+    }
 }
 async function log_invite_from_non_hunter(client, member) {
     get_channel_log(client).send(`Member <@${member.id}> created an invite but was lacking the basic roles, invite was automatically deleted.`);

@@ -48,8 +48,11 @@ async function antibot_invite_create_handler(invite) {
     const client = invite.client;
     const invite_guild = client.guilds.cache.get(invite.guild.id);
     const user = invite.inviter;
-    const inviter = invite_guild?.members.cache.get(user.id);
     (0, logging_1.log_invite_created)(client, user, invite.channel);
+    if (!user) {
+        return;
+    }
+    const inviter = invite_guild?.members.cache.get(user.id);
     if (!inviter) {
         return;
     }

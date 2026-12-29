@@ -19,7 +19,11 @@ function getListenersDatabase() {
     if (!fs.existsSync("listeners-database.json")) {
         return;
     }
-    const content = JSON.parse(fs.readFileSync("listeners-database.json", "utf-8"));
+    const raw_content = fs.readFileSync("listeners-database.json", "utf-8");
+    if (raw_content.trim().length <= 0) {
+        return;
+    }
+    const content = JSON.parse(raw_content);
     listeners_database = listener_database_1.ListenersDatabase.fromJson(content);
 }
 function addListenCommands(commands) {
