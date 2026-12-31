@@ -210,7 +210,7 @@ export async function log_invite_created(
     );
   } else {
     get_channel_log(client).send(
-      `Unknown member created an invite for <#${channel.id}>`,
+      `Unknown member created an invite for <#${channel.id}>: the link was auto-deleted`,
     );
   }
 }

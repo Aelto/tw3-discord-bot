@@ -58,6 +58,8 @@ export async function antibot_invite_create_handler(invite: Invite) {
   log_invite_created(client, user, invite.channel);
 
   if (!user) {
+    await invite.delete().catch(console.error);
+
     return;
   }
 
